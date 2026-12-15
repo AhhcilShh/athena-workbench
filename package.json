@@ -9,5 +9,8 @@
     "test": "node --test tests/*.test.mjs",
     "check": "node --check src/app.js && node --check src/core.js && node --check src/views.js && node --check server.mjs && npm test"
   },
-  "engines": {"node": ">=20"}
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
 }

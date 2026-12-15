@@ -23,7 +23,7 @@ cd athena-workbench
 npm start
 ```
 
-Open `http://127.0.0.1:4173`. The app works in current versions of Chrome, Edge, Firefox, and Safari supporting ES modules, `localStorage`, `<dialog>`, and BigInt. Do not open `index.html` directly as a `file://` URL: ES modules generally need an HTTP(S) origin.
+Open `http://127.0.0.1:4173`. The app is designed for modern browsers supporting ES modules, `localStorage`, `<dialog>`, and BigInt. Do not open `index.html` directly as a `file://` URL: ES modules generally need an HTTP(S) origin.
 
 The local server defaults to loopback-only. To change the port, set `PORT`. For web deployment, the `index.html`, `favicon.svg`, and `src/` directory are sufficient; any static host can serve them without a build process. Hash navigation supports hosting under a repository subpath.
 

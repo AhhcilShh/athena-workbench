@@ -22,8 +22,9 @@ function render({focus}={}){
   if(storageMode==='blocked')main.insertAdjacentHTML('afterbegin',`<div class="notice error">${icon('info')} Saved data is unavailable. Use Data &amp; settings to restore a backup or clear it before saving new records.</div>`);
   if(focus)main.focus({preventScroll:true});
 }
-function navigate(){const next=location.hash.slice(1);if(next==='main')return;route=routes.some(r=>r.key===next)?next:'home';render({focus:true});window.scrollTo(0,0);}
+function navigate(){const next=location.hash.slice(1);if(next==='main'){render({focus:true});return;}route=routes.some(r=>r.key===next)?next:'home';render({focus:true});window.scrollTo(0,0);}
 window.addEventListener('hashchange',navigate);
+$('.skip-link').addEventListener('click',event=>{event.preventDefault();main.focus();});
 $('#today-date').textContent=new Date().toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'});
 function showModal(title,content){modalContent.innerHTML=`<header class="modal-header"><h2 id="modal-heading">${e(title)}</h2><button type="button" class="icon-btn" aria-label="Close dialog" data-action="close-modal">${icon('close')}</button></header>${content}`;if(!modal.open)modal.showModal();}
 function closeModal(){if(modal.open)modal.close();}

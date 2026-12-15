@@ -43,13 +43,13 @@ export function validateInvoice(inv){
   invoiceTotals(result);return result;
 }
 export function invoiceTotals(inv){
-  const decimals=CURRENCIES[inv.currency];expect(decimals!==undefined,'Unsupported currency.');const scale=10**decimals;
+  const decimals=CURRENCIES[inv.currency];expect(Object.hasOwn(CURRENCIES,inv.currency),'Unsupported currency.');const scale=10**decimals;
   // Convert prices and quantities to integers and round each line to minor units.
   // BigInt avoids overflow in the intermediate multiplication.
   const minor=inv.items.map(item=>{const q=BigInt(Math.round(item.quantity*1000));const r=BigInt(Math.round(item.rate*scale));return (q*r+500n)/1000n;});
   const subtotal=minor.reduce((sum,x)=>sum+x,0n);
   const tax=(subtotal*BigInt(Math.round(inv.tax*100))+5000n)/10000n;
-  const total=subtotal+tax;expect(total<=BigInt(Number.MAX_SAFE_INTEGER),'Invoice total is too large.');
+  const total=subtotal+tax;expect(total<=BigInt(Math.floor(Number.MAX_SAFE_INTEGER/2)),'Invoice total is too large.');
   return {lines:minor.map(x=>Number(x)/scale),subtotal:Number(subtotal)/scale,tax:Number(tax)/scale,total:Number(total)/scale};
 }
 export function money(value,currency){return new Intl.NumberFormat('en',{style:'currency',currency,currencyDisplay:'code',minimumFractionDigits:CURRENCIES[currency],maximumFractionDigits:CURRENCIES[currency]}).format(value);}
