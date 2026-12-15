@@ -1,27 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="matrix">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Four practical tools, one private workspace. Plan tasks, manage handovers, clean CSVs, and create invoices.">
-  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="Twelve tools for PDFs, photos, data, accessible reading and everyday work. Process files in your browser, even offline.">
+  <meta name="theme-color" content="#0b1111">
   <title>Athena Workbench</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="src/styles.css">
+  <link rel="stylesheet" href="src/workbench.css">
+  <link rel="stylesheet" href="src/images.css">
+  <link rel="stylesheet" href="src/records.css">
+  <link rel="stylesheet" href="src/pdfs.css">
+  <link rel="stylesheet" href="src/access.css">
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <aside class="sidebar" aria-label="Workspace navigation">
-    <a href="#home" class="brand"><img src="favicon.svg" alt="" width="42" height="42"><span>Athena<span class="brand-sub">WORKBENCH</span></span></a>
-    <div class="nav-caption">WORKSPACE</div>
+  <aside class="sidebar" aria-label="Workspace navigation" id="sidebar">
+    <div class="brand-row">
+      <a href="#home" class="brand"><img src="favicon.svg" alt="" width="36" height="36">Athena</a>
+      <button type="button" class="icon-btn" id="close-nav" aria-label="Close navigation"></button>
+    </div>
     <nav id="nav" aria-label="Main navigation"></nav>
-    <div class="sidebar-end"><div class="local-status"><span class="status-dot"></span><span>Local workspace<small>Data stays on this device</small></span></div><button class="nav-link" data-action="settings" type="button" id="settings-btn">Data &amp; settings</button></div>
+    <div class="sidebar-end">
+      <button class="nav-link" type="button" id="offline-btn" hidden></button>
+      <button class="nav-link" data-action="settings" type="button" id="settings-btn">Data &amp; settings</button>
+    </div>
   </aside>
+  <div id="backdrop" hidden></div>
   <div class="workspace">
-    <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="slash">/</span><strong id="breadcrumb">Overview</strong></div><div class="topbar-end"><span id="today-date" class="muted"></span><button type="button" class="icon-btn mobile-settings" data-action="settings" aria-label="Data and settings">⚙</button><div class="avatar" aria-label="Athena workspace">A</div></div></header>
+    <header class="topbar">
+      <div class="breadcrumb">
+        <button type="button" class="icon-btn" id="toggle-nav" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"></button>
+        <a class="crumb-home" href="#home"><img src="favicon.svg" alt="" width="30" height="30"><span>Workbench</span></a>
+        <span id="crumb-separator"></span><strong id="breadcrumb">Overview</strong>
+      </div>
+      <div class="topbar-end">
+        <span class="local-status"><span class="status-dot"></span> Local processing</span>
+        <button type="button" class="icon-btn" id="find-tool" title="Find a tool (Ctrl+K)" aria-label="Find a tool"></button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme"></button>
+        <button type="button" class="icon-btn" id="guide-btn" title="Panduan Bahasa Indonesia" aria-label="Panduan Bahasa Indonesia"></button>
+      </div>
+    </header>
     <main id="main" tabindex="-1"></main>
-    <footer>Built for everyday work <span>·</span> Athena Workbench v1.0</footer>
+    <footer><a href="https://github.com/AhhcilShh/athena-workbench" target="_blank" rel="noopener noreferrer">Athena Workbench 2.0 · GitHub</a></footer>
   </div>
   <dialog id="modal" aria-labelledby="modal-heading"><div id="modal-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

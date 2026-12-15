@@ -1,0 +1,89 @@
+.rec-tools, .rec-tools .rec-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+.rec-tools .rec-panel { align-content: start; background: var(--paper); }
+.rec-tools .rec-panel > *, .rec-tools .rec-pair > * { min-width: 0; }
+.rec-tools .rec-bar, .rec-tools .rec-actions, .rec-tools .rec-options,
+.rec-tools .rec-options label, .rec-tools .rec-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.rec-tools .rec-options { gap: 10px 22px; }
+.rec-tools .rec-options label { cursor: pointer; }
+.rec-tools .rec-options input { margin: 0; width: 16px; height: 16px; accent-color: var(--accent); }
+.rec-tools .rec-bar { justify-content: space-between; }
+.rec-tools .rec-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+}
+.rec-tools .rec-pair > div .rec-bar { margin-bottom: 8px; }
+.rec-tools .rec-label { color: var(--ink); font-weight: 650; }
+.rec-tools .rec-help, .rec-tools small, .rec-tools .rec-intro, .rec-tools #rec-progress {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rec-tools #rec-progress { font-variant-numeric: tabular-nums; }
+.rec-tools #rec-separator { width: auto; max-width: 100%; }
+.rec-tools textarea { margin: 0; line-height: 1.65; padding: 13px; }
+.rec-tools textarea:not(#rec-template):not(#rec-preview),
+.rec-tools .rec-chips, .rec-tools code {
+  font-family: ui-monospace, Consolas, monospace;
+}
+.rec-tools textarea[readonly] { background-color: var(--bg); color: var(--ink); }
+.rec-tools .rec-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.rec-tools .rec-switch button, .rec-tools .rec-chips button {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 8px;
+  padding: 12px 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.rec-tools .rec-switch strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.rec-tools .rec-switch button[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.rec-tools .rec-chips button { padding: 6px 9px; background: var(--soft); max-width: 100%; }
+.rec-tools .rec-switch button:hover, .rec-tools .rec-chips button:hover { border-color: var(--accent); }
+.rec-tools .rec-error {
+  color: var(--ink);
+  background: var(--soft);
+  border-left: 3px solid #dd8057;
+  padding: 9px 13px;
+  overflow-wrap: anywhere;
+}
+.rec-tools [hidden], body > .rec-print { display: none !important; }
+@media (max-width: 950px) {
+  .rec-tools .rec-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 550px) {
+  .rec-tools .rec-switch button { flex-direction: column; align-items: flex-start; padding: 11px 7px; font-size: 12px; }
+  .rec-tools .rec-switch strong { font-size: 17px; }
+  .rec-tools .rec-switch { gap: 6px; }
+}
+@media print {
+  body:has(> .rec-print) { display: block !important; background: white !important; margin: 0 !important; padding: 0 !important; }
+  body:has(> .rec-print) > :not(.rec-print) { display: none !important; }
+  body > .rec-print { display: block !important; background: white; color: black; font: 12pt/1.6 Arial, sans-serif; }
+  .rec-print > div { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rec-print > div + div { break-before: page; page-break-before: always; }
+}

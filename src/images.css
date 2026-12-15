@@ -1,0 +1,100 @@
+.aw-images {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(310px, 1fr);
+  align-items: start;
+  gap: 18px;
+  color: var(--ink);
+}
+.aw-images [hidden] {display:none !important}
+.aw-images p,
+.aw-images .aw-image-info span,
+.aw-images .aw-image-drop span,
+.aw-images .aw-image-status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.aw-editor, .aw-image-settings {display:grid;gap:16px;min-width:0}
+.aw-image-heading, .aw-image-info, .aw-mask-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.aw-images .aw-image-drop {
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  min-height: clamp(250px, 38vh, 410px);
+  padding: 24px 12px;
+  background: var(--bg);
+  font-size: 15px;
+  position: relative;
+}
+.aw-image-drop:hover, .aw-image-drop:focus-within, .aw-image-drop.aw-over {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.aw-images .aw-upload {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 16px;
+  margin-bottom: 8px;
+}
+.aw-upload .icon {width:26px;height:26px}
+.aw-image-stage {
+  display:grid;
+  grid-template-columns: minmax(0,1fr);
+  place-items:center;
+  min-width:0;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background: repeating-conic-gradient(var(--line) 0 25%, var(--paper) 0 50%) 0 0/18px 18px;
+}
+.aw-image-stage canvas {max-width:100%;max-height:65vh;width:auto;height:auto;display:block}
+.aw-image-stage .aw-cover {touch-action:none;cursor:crosshair;user-select:none}
+.aw-image-info {font-size:13px;gap:4px 12px}
+.aw-image-info strong {overflow-wrap:anywhere}
+.aw-image-settings .field {margin:0}
+.aw-pair,.aw-manual {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.aw-presets {display:flex;gap:6px;flex-wrap:wrap;margin-top:-6px}
+.aw-presets button {
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:12px;
+  line-height:1.4;
+  padding:7px;
+  border-radius:8px;
+  flex:1 0 auto;
+}
+.aw-presets button:hover,.aw-presets button[aria-pressed=true] {
+  border-color:var(--accent);
+  background:var(--soft);
+}
+.aw-presets button[aria-pressed=true] {font-weight:700}
+.aw-mask-actions,.aw-result {border-radius:10px;padding:12px;background:var(--soft);font-size:13px}
+.aw-result strong {display:block;font-size:15px;font-variant-numeric:tabular-nums;margin:8px 0 4px}
+.aw-image-settings summary {cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
+.aw-manual {margin-top:14px}
+.aw-manual button {grid-column:1/-1}
+.aw-image-status:empty {display:none}
+.aw-images .aw-image-status.aw-error {color:var(--danger);font-weight:600}
+.aw-image-settings .btn {white-space:normal}
+@media (max-width:960px) {
+  .aw-images {grid-template-columns:minmax(0,1fr);gap:14px}
+  .aw-images .aw-image-drop {min-height:185px}
+  .aw-image-stage canvas {max-height:54vh}
+}

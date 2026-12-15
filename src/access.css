@@ -1,0 +1,98 @@
+.acc-shell { min-width: 0; }
+.acc-shell [hidden] { display: none !important; }
+.acc-shell .card { color: var(--ink); background: var(--paper); }
+.acc-shell .acc-toolbar,
+.acc-shell .acc-options,
+.acc-shell .acc-speech {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+.acc-shell .acc-toolbar + .field,
+.acc-shell .acc-toolbar + .acc-options,
+.acc-shell .acc-start,
+.acc-shell .acc-download { margin-top: 18px; }
+.acc-shell .acc-options > .field { flex: 1 1 130px; }
+.acc-shell .acc-link {
+  border: 0;
+  padding: 8px 2px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.acc-shell .acc-link:hover { text-decoration-thickness: 2px; }
+.acc-shell small, .acc-shell .acc-help, .acc-shell .acc-speech-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.acc-shell .acc-error {
+  padding: 11px 13px;
+  margin: 12px 0 0;
+  border-inline-start: 3px solid #e99347;
+  background: var(--soft);
+  border-radius: 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.acc-captions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+.acc-captions .acc-input, .acc-captions .acc-preview {
+  font: 14px/1.7 ui-monospace, "Cascadia Mono", monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.acc-captions .acc-preview {
+  margin: 10px 0 0;
+  height: 240px;
+  overflow: auto;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 9px;
+  padding: 14px;
+}
+.acc-captions .acc-help { margin: 0 0 18px; }
+.acc-captions h2 { font-size: 16px; }
+.acc-reader { max-width: 940px; margin-inline: auto; }
+.acc-reader .acc-input { font: inherit; line-height: 1.7; }
+.acc-reader .acc-speech { align-items: end; }
+.acc-reader .acc-speech .field { flex: 1 1 230px; margin: 0; }
+.acc-reader .acc-speech-note { margin-top: 8px; }
+.acc-reader .acc-page {
+  margin: 24px auto 8px;
+  max-width: 60ch;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.75;
+  font-size: 22px;
+}
+.acc-reader .acc-page[data-size=small] { font-size: 18px; }
+.acc-reader .acc-page[data-size=large] { font-size: 28px; }
+.acc-reader .acc-page[data-size=xl] { font-size: 36px; }
+.acc-reader .acc-page[data-spacing=compact] { line-height: 1.4; }
+.acc-reader .acc-page[data-spacing=wide] { line-height: 2.1; }
+@media (max-width: 960px) {
+  .acc-captions { grid-template-columns: minmax(0, 1fr); }
+  .acc-captions .acc-input { height: 180px; }
+}
+@media (max-width: 520px) {
+  .acc-reader .acc-speech .field { flex-basis: 100%; }
+  .acc-reader .acc-speech .btn { flex: 1; }
+  .acc-shell .acc-options { gap: 4px 10px; }
+  .acc-shell .acc-input { font-size: 16px; }
+}

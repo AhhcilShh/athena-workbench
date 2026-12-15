@@ -16,7 +16,7 @@ const server=createServer(async (req,res)=>{
     const relative=pathname==='/'?'index.html':pathname.slice(1);
     const path=resolve(root,relative);
     const extension=extname(path);
-    if(!path.startsWith(root.endsWith(sep)?root:root+sep)||!allowed.has(extension)||!(relative==='index.html'||relative==='favicon.svg'||relative.startsWith('src/')||relative.startsWith('assets/'))||relative.split('/').some(x=>x.startsWith('.'))) throw new Error('Not found');
+    if(!path.startsWith(root.endsWith(sep)?root:root+sep)||!allowed.has(extension)||!(relative==='index.html'||relative==='sw.js'||relative==='favicon.svg'||relative.startsWith('src/')||relative.startsWith('assets/'))||relative.split('/').some(x=>x.startsWith('.'))) throw new Error('Not found');
     if(!(await stat(path)).isFile())throw new Error('Not found');
     const bytes=await readFile(path);
     res.writeHead(200,{...headers,'Content-Type':types[extension],'Content-Length':bytes.length});res.end(req.method==='HEAD'?undefined:bytes);

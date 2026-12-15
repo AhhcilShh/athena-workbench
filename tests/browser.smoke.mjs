@@ -1,5 +1,11 @@
 // Optional end-to-end suite: npm install --no-save playwright; npx playwright install chromium
 // Start the application first (npm start), then node tests/browser.smoke.mjs.
+import { checkPDFs } from './pdfs.smoke.mjs';
+import { checkImages } from './images.smoke.mjs';
+import { checkRecords } from './records.smoke.mjs';
+import { checkAccess } from './access.smoke.mjs';
+import { checkOffline } from './offline.smoke.mjs';
+import { routes } from '../src/workbench.js';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -15,9 +21,45 @@ page.on('dialog',dialog=>dialog.accept());
 const assertVisible=async locator=>assert.equal(await locator.isVisible(),true);
 const click=async (label)=>page.getByRole('button',{name:label,exact:true}).click();
 let checks=0;const pass=label=>{checks++;console.log(`PASS ${label}`);};
-const nav=label=>page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:label,exact:true}).click();
+const nav=async label=>{
+  if(page.viewportSize().width<=880)await click('Open navigation');
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:label,exact:true}).click();
+};
+page.setDefaultTimeout(10000);
 try{
-  await page.goto(root);await page.getByRole('heading',{name:'Make work flow better.'}).waitFor();pass('Dashboard boots');
+  await page.goto(root);
+  await page.getByRole('heading',{name:'Athena Workbench',exact:true}).waitFor();
+  assert.equal(await page.locator('.bench-card').count(),12);
+  await page.locator('#tool-search').fill('kompres foto');
+  assert.equal(await page.locator('.bench-card').count(),1);
+  await click('Favorite Image compressor');
+  await page.locator('#tool-search').fill('');
+  await click('Favorites');
+  assert.equal(await page.locator('.bench-card').count(),1);
+  await click('List view');
+  await click('Switch to light theme');
+  await click('Pause code rain');
+  await page.reload();
+  await click('Favorites');
+  assert.equal(await page.locator('.bench-card').count(),1);
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await page.locator('#catalog').getAttribute('data-layout'),'list');
+  await click('Favorite Image compressor');
+  await click('Show all tools');
+  await click('Grid view');
+  await click('Switch to Matrix theme');
+  await click('Play code rain');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.getByRole('button',{name:'Play code rain'}).waitFor();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await click('Panduan Bahasa Indonesia');
+  await page.locator('.guide-content a[href="#csv"]').click();
+  await page.keyboard.press('Control+k');
+  await page.locator('#quick-search').fill('gabung pdf');
+  await page.locator('#quick-search').press('Enter');
+  await page.locator('.pdf-workspace').waitFor();
+  await nav('Overview');
+  pass('Dashboard, search, keyboard navigation, guide, favorites, layout and reduced motion');
   if(process.env.ARTIFACT_DIR){await mkdir(process.env.ARTIFACT_DIR,{recursive:true});await page.screenshot({path:join(process.env.ARTIFACT_DIR,'dashboard.png'),fullPage:true});}
   await nav('Task board');await click('New task');await page.getByLabel('Task title').fill('Review inventory <img src=x onerror=alert(1)>');await page.getByLabel('Description').fill('Check warehouse count');await page.locator('#task-form [name=priority]').selectOption('high');await page.getByLabel('Due date').fill('2026-12-19');await click('Save task');await assertVisible(page.getByRole('heading',{name:'Review inventory <img src=x onerror=alert(1)>'}));assert.equal(await page.locator('.task-card img').count(),0);pass('Task create and escaped content');
   await page.locator('.task-card select').selectOption('doing');assert.equal(await page.locator('.board-column').nth(1).locator('.task-card').count(),1);await page.locator('#task-search').fill('not a match');assert.equal(await page.locator('.task-card').count(),0);await page.locator('#task-search').fill('Review');assert.equal(await page.locator('.task-card').count(),1);await page.reload();assert.equal(await page.locator('.board-column').nth(1).locator('.task-card').count(),1);pass('Task move, filtering and persistence');
@@ -28,6 +70,28 @@ try{
   if(process.env.ARTIFACT_DIR){await page.screenshot({path:join(process.env.ARTIFACT_DIR,'invoice.png'),fullPage:true});await page.pdf({path:join(process.env.ARTIFACT_DIR,'invoice-print.pdf'),format:'A4',printBackground:true,preferCSSPageSize:true});}
   await click('Data & settings');const backupDownload=page.waitForEvent('download');await click('Export');const backup=await backupDownload;const backupBytes=await readFile(await backup.path());const records=JSON.parse(backupBytes);assert.equal(records.tasks.length,1);assert.equal(records.handovers.length,1);assert.equal(records.invoices.length,1);await page.locator('#import-backup').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});await page.getByRole('status').filter({hasText:'Backup not imported'}).waitFor();await click('Clear data');await page.getByRole('status').filter({hasText:'Workspace cleared'}).waitFor();await click('Data & settings');await page.locator('#import-backup').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:backupBytes});await page.getByRole('status').filter({hasText:'Workspace restored'}).waitFor();assert.equal(await page.locator('.saved-row').count(),1);pass('Backup export, invalid import, reset, restore');
   await nav('Task board');await click('Delete task');assert.equal(await page.locator('.task-card').count(),0);await nav('Shift handover');await click('Delete handover');await assertVisible(page.getByRole('heading',{name:'Start a shift log'}));await nav('Invoice builder');await click('Delete invoice');assert.equal(await page.locator('.saved-row').count(),0);pass('Delete records');
-  await page.setViewportSize({width:390,height:844});for(const label of ['Overview','Task board','Shift handover','CSV cleaner','Invoice builder']){await nav(label);const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,`${label} overflow`);}await nav('Overview');if(process.env.ARTIFACT_DIR)await page.screenshot({path:join(process.env.ARTIFACT_DIR,'mobile.png'),fullPage:true});pass('Mobile layouts without page overflow');
+  await nav('Overview');
+  await checkPDFs(page,assert);
+  pass('Merge, extract, reorder and read back PDF downloads');
+  await checkImages(page,assert);
+  pass('Compressed image byte limit, redacted pixels, coordinates and undo');
+  await checkRecords(page,assert);
+  pass('Compare lists, generate letters and export results');
+  await checkAccess(page,assert);
+  pass('Focus reader and captions, timing and transcript downloads');
+  await checkOffline(page,assert);
+  pass('Offline reload, PDF engine and cache removal without data loss');
+  for(const width of [390,320,768,1024,1440]) {
+    await page.setViewportSize({width,height:844});
+    for(const route of routes) {
+      await nav(route.label);
+      await page.locator('body[data-view="'+route.key+'"]').waitFor();
+      if (['merge','extract'].includes(route.key)) await page.locator('.pdf-workspace').waitFor();
+      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+      assert.ok(overflow<=1,route.label + ' overflow at ' + width + ' px by ' + overflow);
+    }
+  }
+  await nav('Overview');
+  pass('All routes at 320, 390, 768, 1024 and 1440 px without page overflow');
   assert.deepEqual(errors,[]);pass('No browser runtime or console errors');console.log(`${checks} browser smoke groups passed.`);
 }finally{await browser.close();}
