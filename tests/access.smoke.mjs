@@ -1,7 +1,10 @@
 import {readFile} from 'node:fs/promises';
 
 export async function checkAccess(page, assert) {
-  const visit = hash => page.goto(new URL('#' + hash, page.url()).href);
+  async function visit(route) {
+    await page.goto(new URL('#' + route, page.url()).href);
+    await page.locator('body[data-view="' + route + '"]').waitFor();
+  }
   const button = name => page.getByRole('button', {name, exact:true});
   await visit('reader');
   await page.getByLabel('Text to read').fill('Baca <b>sekarang</b>\nA second line.');

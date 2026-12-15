@@ -22,6 +22,16 @@ test('search understands Indonesian terms, English queries, and classic product 
   ]) assert.ok(filterTools(query,'all').some(t=>t.key===key), query);
 });
 
+test('natural search phrases work with punctuation and photo size targets',()=>{
+  for (const [query,key] of [
+    ['Cara mengecilkan ukuran foto 200 KB?', 'compress'],
+    ['Saya mau kompres foto 100kb', 'compress'],
+    ['bagaimana menggabungkan PDF?', 'merge'],
+    ['How to compress my photo?', 'compress'],
+    ['menyensor KTP', 'redact']
+  ]) assert.equal(filterTools(query,'all')[0]?.key,key, query);
+});
+
 test('filters and favorites intersect with search',()=>{
   assert.deepEqual(filterTools('','favorites',['merge','oops']).map(t=>t.key),['merge']);
   assert.deepEqual(filterTools('merge','favorites',['tasks']),[]);

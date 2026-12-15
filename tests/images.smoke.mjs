@@ -1,7 +1,10 @@
 import {readFile} from 'node:fs/promises';
 
 export async function checkImages(page, assert) {
-  const openRoute = route => page.goto(page.url().split('#')[0] + '#' + route);
+  async function openRoute(route) {
+    await page.goto(new URL('#' + route, page.url()).href);
+    await page.locator('body[data-view="' + route + '"]').waitFor();
+  }
   const el = key => page.locator('[data-image="' + key + '"]');
   const png = await page.evaluate(() => {
     const canvas = document.createElement('canvas');

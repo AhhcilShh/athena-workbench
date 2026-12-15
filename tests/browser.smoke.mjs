@@ -58,6 +58,10 @@ try{
   await page.locator('#quick-search').fill('gabung pdf');
   await page.locator('#quick-search').press('Enter');
   await page.locator('.pdf-workspace').waitFor();
+  await page.goBack();
+  await page.locator('body[data-view="csv"] #csv-text').waitFor();
+  await page.goForward();
+  await page.locator('body[data-view="merge"] .pdf-workspace').waitFor();
   await nav('Overview');
   pass('Dashboard, search, keyboard navigation, guide, favorites, layout and reduced motion');
   if(process.env.ARTIFACT_DIR){await mkdir(process.env.ARTIFACT_DIR,{recursive:true});await page.screenshot({path:join(process.env.ARTIFACT_DIR,'dashboard.png'),fullPage:true});}

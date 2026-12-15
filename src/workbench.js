@@ -5,14 +5,14 @@ import { mountArt } from './art.js';
 export const groups = ['Files & images', 'Data & text', 'Accessibility', 'Work'];
 // Keep the original route keys stable for bookmarks and saved records.
 export const tools = [
-  ['compress', 'Image compressor', 0, 'mint', 'Shrink a photo to fit a form’s KB limit.', 'ukuran kompres kecilkan foto gambar ubah ukuran berkas jpg jpeg png webp resize kb'],
-  ['merge', 'Merge PDFs', 0, 'coral', 'Combine documents in the order you choose.', 'gabung satukan beberapa dokumen berkas pdf jadi satu'],
-  ['redact', 'Image redaction', 0, 'iris', 'Cover private details before sharing a screenshot.', 'sensor tutup samarkan sembunyikan data pribadi foto gambar ktp blur privasi screenshot'],
-  ['extract', 'Extract PDF pages', 0, 'aqua', 'Keep selected pages or change their order.', 'potong pisah split urut hapus ambil halaman dari pdf dokumen'],
+  ['compress', 'Image compressor', 0, 'mint', 'Shrink a photo to fit a form’s KB limit.', 'ukuran kompres mengecilkan memperkecil kecilkan foto gambar ubah ukuran berkas jpg jpeg png webp resize kb'],
+  ['merge', 'Merge PDFs', 0, 'coral', 'Combine documents in the order you choose.', 'menggabungkan gabung menyatukan satukan beberapa dokumen berkas pdf jadi satu'],
+  ['redact', 'Image redaction', 0, 'iris', 'Cover private details before sharing a screenshot.', 'menyensor sensor menutup tutup menyamarkan samarkan sembunyikan data pribadi foto gambar ktp blur privasi screenshot'],
+  ['extract', 'Extract PDF pages', 0, 'aqua', 'Keep selected pages or change their order.', 'memotong potong memisahkan pisah split urut hapus mengambil ambil halaman dari pdf dokumen'],
   ['compare', 'Compare lists', 1, 'honey', 'Find missing entries and matches across two lists.', 'beda bandingkan cocokkan nama data yang hilang duplikat nomor daftar selisih excel'],
-  ['batch', 'Batch letters', 1, 'sky', 'Turn a CSV and a template into personalized letters.', 'mail merge buat banyak surat undangan cetak massal otomatis nama berbeda'],
+  ['batch', 'Batch letters', 1, 'sky', 'Turn a CSV and a template into personalized letters.', 'mail merge membuat buat banyak surat undangan cetak massal otomatis nama berbeda'],
   ['csv', 'CSV cleaner', 1, 'mint', 'Trim spaces and remove empty or duplicate rows.', 'cleansheet bersihkan data excel hapus duplikat spasi baris kosong tabel spreadsheet'],
-  ['reader', 'Focus reader', 2, 'iris', 'Enlarge text, adjust spacing or listen with a local voice.', 'baca suara teks besar dengar tulisan disleksia text to speech tts txt'],
+  ['reader', 'Focus reader', 2, 'iris', 'Enlarge text, adjust spacing or listen with a local voice.', 'membaca bacakan suara teks besar dengar tulisan disleksia text to speech tts txt'],
   ['captions', 'Subtitle converter', 2, 'coral', 'Sync captions or export them as a transcript.', 'srt vtt webvtt teks video transkrip subtitle geser waktu konversi'],
   ['tasks', 'Task board', 3, 'sky', 'Set deadlines and move tasks from to-do to done.', 'taskflow tugas kerja rencana tenggat jadwal to do kanban pekerjaan'],
   ['handovers', 'Shift handover', 3, 'aqua', 'Record shift updates, issues and next steps.', 'shiftnote serah terima pergantian shift kerja laporan produksi'],
@@ -21,7 +21,10 @@ export const tools = [
 export const routes = [{key:'home',label:'Overview'}, ...tools];
 
 export function filterTools(text, group, favorites = []) {
-  const words = text.toLowerCase().trim().split(/\s+/);
+  const words = text.toLowerCase().split(/[^\p{L}\p{N}]+/u)
+    .filter(word => word && !/^(cara|bagaimana|untuk|saya|mau|ingin|how|to|my|a|an|the)$/.test(word))
+    .map(word => /^\d+kb$/.test(word) ? 'kb' : word)
+    .filter(word => !/^\d+$/.test(word));
   return tools.filter(tool => {
     if (group === 'favorites' && !favorites.includes(tool.key)) return false;
     if (typeof group === 'number' && group !== tool.group) return false;
@@ -111,7 +114,7 @@ function card(tool, starred) {
 
 const $ = selector => document.querySelector(selector);
 const matching = (input, group, prefs) => filterTools(input.value, group, prefs.favorites);
-export function initWorkbench({showModal, closeModal, toast}) {
+export function initWorkbench({showModal, toast}) {
   let prefs;
   try { prefs = preferences(localStorage); } catch { prefs = preferences(null); }
   let group = 'all';
@@ -213,10 +216,6 @@ export function initWorkbench({showModal, closeModal, toast}) {
   });
   document.addEventListener('click',event=>{
     const btn = event.target.closest('button');
-    if (event.target.closest('a[href^="#"]')) {
-      navVisibility(false);
-      closeModal();
-    }
     if (!btn) return;
     if (btn.dataset.action==='settings') navVisibility(false);
     if (btn.dataset.group) {

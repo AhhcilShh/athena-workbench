@@ -22,7 +22,7 @@ function commit(next,{force=false}={}){
     state=saveState(localStorage,next);storageMode='normal';return true;
   }catch(error){toast(error?.name==='QuotaExceededError'?'Storage is full. Export a backup and remove old records.':error.message||'Unable to save data.','error');return false;}
 }
-const workbench = initWorkbench({showModal,closeModal,toast});
+const workbench = initWorkbench({showModal,toast});
 initOffline($('#offline-btn'),toast);
 const helpers = {toast,download};
 const classicViews = {
@@ -84,6 +84,23 @@ function navigate() {
   render({focus:true});
   window.scrollTo(0,0);
 }
+// Finish in-app navigation before the next keystroke can open the search dialog.
+// Native hash changes still handle bookmarks and browser Back / Forward.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !routes.some(item => item.key === link.hash.slice(1))) return;
+  event.preventDefault();
+  if (link.hash === location.hash) {
+    closeModal();
+    workbench.closeNav();
+    main.focus();
+    return;
+  }
+  history.pushState(null, '', link.hash);
+  navigate();
+});
 window.addEventListener('hashchange',navigate);
 $('.skip-link').addEventListener('click',event=>{event.preventDefault();main.focus();});
 function showModal(title,content){modalContent.innerHTML=`<header class="modal-header"><h2 id="modal-heading">${e(title)}</h2><button type="button" class="icon-btn" aria-label="Close dialog" data-action="close-modal">${icon('close')}</button></header>${content}`;if(!modal.open)modal.showModal();modal.querySelector('form input')?.focus();}
