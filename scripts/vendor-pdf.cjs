@@ -22,7 +22,7 @@ for(const [pkg,[version,...files]] of Object.entries(versions)) {
   const metadata = JSON.parse(fs.readFileSync(path.join(dir,'package.json'),'utf8'));
   if (metadata.version !== version || metadata.name !== pkg) throw Error('Unexpected package: ' + pkg);
   notices.push('', '## ' + pkg + ' ' + version, '', '~~~');
-  for (const file of files) notices.push(fs.readFileSync(path.join(dir,file),'utf8').trim());
+  for (const file of files) notices.push(fs.readFileSync(path.join(dir,file),'utf8').replace(/\r\n/g, '\n').trim());
   notices.push('~~~');
   packagePaths.push(dir + path.sep);
 }

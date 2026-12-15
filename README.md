@@ -1,21 +1,55 @@
 # Athena Workbench
 
-**Make work flow better.** Four focused, privacy-first productivity applications in one lightweight workspace. Designed to help operations teams, freelancers, students, and small businesses spend less time on busywork.
+[Open Athena Workbench](https://ahhcilshh.github.io/athena-workbench/) · [Panduan Bahasa Indonesia](#panduan-bahasa-indonesia) · [Report an issue](https://github.com/AhhcilShh/athena-workbench/issues)
 
-[Open the live demo](https://ahhcilshh.github.io/athena-workbench/) · [Report an issue](https://github.com/AhhcilShh/athena-workbench/issues)
+Twelve free tools for everyday work, all in your browser. No account or API key required. The app processes your files on your device. You can save a copy of the app for use without a connection.
 
-## The projects
+## Panduan Bahasa Indonesia
 
-| Project | What it does | Useful for |
-|---|---|---|
-| **TaskFlow** — Task board | Create, search, and prioritize tasks. Move them through To do, In progress, and Done. Track due dates and completion. | Personal planning, operations, project work |
-| **ShiftNote** — Shift handover | Record completed work, pending actions, incidents, team, author, and shift. Acknowledge records and export them as Markdown. | Shift teams, warehouses, production, support |
-| **CleanSheet** — CSV cleaner | Detect common delimiters, handle quoted fields, trim cells, remove blank and duplicate rows, align column counts, and download the result. | Spreadsheet cleanup, reporting, admin work |
-| **Billcraft** — Invoice builder | Build and save invoices with multiple line items, fractional quantities, seven currencies, tax percentage, live preview, and A4 printing/PDF export. | Freelancers and small businesses |
+1. Buka [halaman utama](https://ahhcilshh.github.io/athena-workbench/). Tekan **Ctrl + K** atau **⌘ + K**, lalu coba cari `kompres foto`, `gabung pdf`, `sensor ktp`, atau `serah terima`. Menu utama berbahasa Inggris. Ikon **?** membuka panduan tiap alat dalam bahasa Indonesia.
+2. Klik bintang pada kartu untuk memasukkan alat ke **Favorites**. Gunakan tombol jeda di sudut banner untuk menghentikan hujan kode. Ikon matahari mengaktifkan tampilan terang.
+3. Unduh hasil sebelum berpindah alat. Tugas, catatan serah terima, dan tagihan tersimpan di profil browser ini. Gunakan **Data & settings → Export** untuk membuat cadangan JSON. **Import** mengganti ketiga jenis data tersebut setelah dikonfirmasi.
+4. Untuk bekerja tanpa internet, pilih **Save for offline** saat masih terhubung. Tunggu sampai muncul **Available offline**. Buka alamat yang sama di browser dan perangkat yang sama. Di ponsel, buka menu navigasi untuk melihat tombolnya.
+
+## Choose a tool
+
+| Files and images | Example |
+| --- | --- |
+| [Image compressor](https://ahhcilshh.github.io/athena-workbench/#compress) | Prepare a photo for a form with a 200 KB limit. Choose JPEG or WebP and check the resulting size. |
+| [Image redaction](https://ahhcilshh.github.io/athena-workbench/#redact) | Drag solid black boxes over personal information or enter their coordinates. Check the exported PNG before sharing. |
+| [Merge PDFs](https://ahhcilshh.github.io/athena-workbench/#merge) | Assemble an application and supporting documents into one PDF in the order you choose. |
+| [Extract PDF pages](https://ahhcilshh.github.io/athena-workbench/#extract) | Keep pages `1, 3-5, 2`, reverse a range, or select just the odd or even pages. |
+
+| Data and text | Example |
+| --- | --- |
+| [Compare lists](https://ahhcilshh.github.io/athena-workbench/#compare) | Compare a registration list with attendance records. Export the entries unique to either list or the matches. |
+| [Batch letters](https://ahhcilshh.github.io/athena-workbench/#batch) | Paste a CSV with a `Name` column and write `Hello {{Name}}`. Preview, download or print up to 500 personalized letters. |
+| [CSV cleaner](https://ahhcilshh.github.io/athena-workbench/#csv) | Detect separators, trim spaces, align columns and remove duplicate or blank rows before importing a report. |
+
+| Accessibility | Example |
+| --- | --- |
+| [Focus reader](https://ahhcilshh.github.io/athena-workbench/#reader) | Enlarge text and adjust spacing. Listen when the browser offers a voice marked as local. |
+| [Subtitle converter](https://ahhcilshh.github.io/athena-workbench/#captions) | Fix an early or late subtitle track, switch between SRT and WebVTT, or extract a text transcript. |
+
+| Work | Example |
+| --- | --- |
+| [Task board](https://ahhcilshh.github.io/athena-workbench/#tasks) | Prioritize tasks, set due dates and track progress across three columns. |
+| [Shift handover](https://ahhcilshh.github.io/athena-workbench/#handovers) | Record incidents, completed work and pending actions. Export a Markdown handover for the next shift. |
+| [Invoice builder](https://ahhcilshh.github.io/athena-workbench/#invoices) | Save an itemized invoice in one of seven currencies, including IDR. Use **Print / PDF** and the browser’s **Save as PDF** option. |
+
+## Privacy and limits
+
+- **Storage.** The app saves work records and display preferences in this browser. Backups include tasks, handovers and invoices, including records from the original release. Imported files, tool inputs and display preferences are excluded. Browser cleanup or private browsing can remove data. Keep backups and exports somewhere safe. Local records and exported files have no app-level encryption or cloud sync.
+- **Offline use.** Saving the app caches its static assets, including the PDF engine. This requires service worker support and HTTPS or localhost. The browser can evict cached assets. Click **Available offline** to remove the offline copy and keep work records.
+- **Photos.** Use JPEG, PNG or WebP up to 20 MB and 16 megapixels. Compression may reduce dimensions. JPEG replaces transparency with white. Only the first frame is used. Redaction is manual. Cover every sensitive area and share only the checked PNG.
+- **PDFs.** Use unencrypted documents, up to 20 files, 40 MB combined and 1,000 pages. The tools copy pages into a new document. Forms, signatures and bookmarks may be lost. Keep the originals.
+- **Data.** Compare up to 25,000 entries per list. Batch letters accepts up to 1 MiB of UTF-8 data and does not send messages. CSV cleaner accepts 5 MiB, 25,000 rows including the header, and 100 columns. It previews 40 rows and exports all results. Formula protection prefixes potentially executable fields with an apostrophe, including some negative values. Review the result before importing it elsewhere.
+- **Reading and captions.** Use UTF-8 text up to 1 MB. Speech depends on installed voices. Subtitle conversion preserves plain text and timing, with up to 15,000 cues. Review styling and timing after conversion.
+- **Work records.** A handover acknowledgement is a local flag. Invoice totals use rounded minor currency units. Currency selection changes formatting and precision without converting exchange rates. Check the final print preview and local invoicing requirements.
 
 ## Run locally
 
-Requires **Node.js 20+**. No runtime packages, databases, API keys, or installation step are required.
+Use **Node.js 20+** and a modern browser. No build or package installation is needed to run the app.
 
 ```bash
 git clone https://github.com/AhhcilShh/athena-workbench.git
@@ -23,78 +57,30 @@ cd athena-workbench
 npm start
 ```
 
-Open `http://127.0.0.1:4173`. The app is designed for modern browsers supporting ES modules, `localStorage`, `<dialog>`, and BigInt. Do not open `index.html` directly as a `file://` URL: ES modules generally need an HTTP(S) origin.
+Visit <http://127.0.0.1:4173/>. The server listens on loopback. Set `PORT` to change the port. ES modules and service workers require an HTTP(S) origin.
 
-The local server defaults to loopback-only. To change the port, set `PORT`. For web deployment, the `index.html`, `favicon.svg`, and `src/` directory are sufficient; any static host can serve them without a build process. Hash navigation supports hosting under a repository subpath.
+For static hosting, deploy `index.html`, `favicon.svg`, `sw.js` and all of `src/` together. Relative paths and hash routes work in a repository subdirectory. Update the asset list and increment the revision in `sw.js` for every release that changes cached files.
 
-## Highlights
+## Development and testing
 
-- Responsive dashboard and accessible, labeled forms with keyboard navigation.
-- No telemetry, advertising, third-party scripts, or externally hosted UI dependencies.
-- Task, handover, and invoice records persist locally in the current browser.
-- Export or restore a versioned JSON backup from **Data & settings**. Restoring replaces saved records, with confirmation.
-- CSV inputs are processed in memory; never automatically saved or uploaded. The preview shows at most 40 records; export includes the entire cleaned dataset. Limits: 5 MB, 25,000 records including the header, and 100 columns.
-- CSV exports enable formula-injection mitigation by default, prefixing cells beginning with formula-triggering characters (including negative numeric strings) with an apostrophe. Disable it only for a trusted dataset when preservation is more important than spreadsheet protection.
-- Invoice calculations use integer minor units and rounded line amounts, plus tax rounded to the nearest minor unit. Currency selection changes formatting and precision; it does not convert exchange rates. Validated invoices can be printed using the browser's Save as PDF option.
-- User-entered content is HTML-escaped and imported records are validated before persistence.
-
-## Testing
+Run `npm run check` to check JavaScript syntax and run the Node tests. To exercise browser behavior in a clean Chromium context, leave `npm start` running and use a second terminal.
 
 ```bash
+npm install --no-save --package-lock=false playwright@1.58.0
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser suite checks the twelve tools, keyboard shortcuts, theme and motion controls, backup restoration, downloaded files, offline use and five viewport widths. Set `CHROMIUM_PATH` to use a local executable, `TEST_URL` to target another deployment or `ARTIFACT_DIR` for screenshots and an invoice PDF. Use sample data only when reporting issues.
+
+The PDF tools load a vendored copy of pdf-lib on demand. To rebuild the bundle and license notices from the pinned dependencies in a clean checkout, run the following commands.
+
+```bash
+npm install --no-save --package-lock=false pdf-lib@1.17.1 @pdf-lib/standard-fonts@1.0.0 @pdf-lib/upng@1.0.1 pako@1.0.11 tslib@1.14.1
+node scripts/vendor-pdf.cjs
 npm run check
 ```
 
-This runs syntax checks and the dependency-free Node test suite. The tests cover record validation, storage round trips, backup validation, invoice rounding, CSV quoting and delimiter detection, ragged rows, formula protection, and the HTTP server.
-
-For optional browser smoke tests (in a second terminal while `npm start` is running):
-
-```bash
-npm install --no-save --package-lock=false playwright
-npx playwright install chromium
-node tests/browser.smoke.mjs
-```
-
-To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable. Set `ARTIFACT_DIR` to save test screenshots and an invoice print PDF. `TEST_URL` can target a different deployment. Browser testing creates temporary records and runs in an isolated context; it is not intended to operate on a user's existing browser data.
-
-## Project structure
-
-```text
-athena-workbench/
-├── index.html             # Application shell
-├── favicon.svg            # Original Athena mark
-├── server.mjs             # Dependency-free local static server
-├── src/
-│   ├── app.js             # Routing, event handlers, downloads, persistence
-│   ├── core.js            # Validation, data model, CSV, invoice calculations
-│   ├── views.js           # Dashboard and four application views
-│   └── styles.css         # Responsive layout and print styles
-├── tests/
-│   ├── core.test.mjs      # Unit tests
-│   ├── server.test.mjs    # HTTP integration test
-│   └── browser.smoke.mjs  # Optional end-to-end browser suite
-├── .github/workflows/    # Continuous integration
-├── README.md
-└── LICENSE
-```
-
-## Privacy and limitations
-
-This is a single-device workspace, not a multi-user, encrypted, or cloud-synced system. Data persists per origin and browser profile. Browser cleanup or private browsing can remove it. Backups and downloaded exports are ordinary files: protect them if they contain confidential data. Never enter passwords, payment card details, or other secrets. Use only where your organization permits local storage of work information.
-
-The handover acknowledgement is a local status, not a verified signature or audit trail. Invoice templates are general-purpose documents; users are responsible for applicable tax, invoicing, numbering, and record-retention requirements. No payments are processed. Review CSV output before importing it into critical workflows. Browser and printer settings can affect printed output.
-
-## Panduan singkat (Bahasa Indonesia)
-
-1. Buka demo atau jalankan `npm start` pada folder proyek.
-2. Pilih salah satu dari empat alat produktivitas melalui menu.
-3. Data task, handover, dan invoice tersimpan di browser. File CSV hanya diproses secara lokal.
-4. Gunakan **Data & settings → Export** untuk membuat cadangan JSON, lalu **Import** untuk memulihkan cadangan tersebut.
-5. Untuk invoice, isi detail dan klik **Save invoice**, kemudian **Print / PDF** dan pilih *Save as PDF* di dialog cetak browser.
-
-## Contributing
-
-Bug reports and focused contributions are welcome. Include reproduction steps, expected behavior, and relevant browser/Node versions. Do not include confidential or real customer data in issues or test fixtures. Run `npm run check` before opening a pull request; for UI changes, also run the browser smoke suite.
-
 ## License
 
-[MIT](LICENSE).
+Athena Workbench is available under the [MIT License](LICENSE). The PDF bundle includes software covered by the [third-party license notices](THIRD_PARTY.md).
